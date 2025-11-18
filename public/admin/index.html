@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Manager</title>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+</head>
+<body>
+  <script>
+    window.CMS_MANUAL_INIT = true;
+    const { CMS, initCMS } = window;
+    initCMS({
+      config: {
+        backend: {
+          name: 'git-gateway',
+          branch: 'main', 
+        },
+        media_folder: 'public/uploads',
+        public_folder: '/uploads',
+        collections: [
+          {
+            label: 'Site Content',
+            name: 'content',
+            files: [
+              {
+                label: 'Main Content',
+                name: 'main',
+                file: 'src/content.json',
+                fields: [
+                  { label: 'Logo Text', name: 'logoText', widget: 'string' },
+                  { label: 'Navigation Links', name: 'navLinks', widget: 'list', fields: [
+                    { label: 'Name', name: 'name', widget: 'string' },
+                    { label: 'Href', name: 'href', widget: 'string' }
+                  ]},
+                  { label: 'Hero Section', name: 'hero', widget: 'object', fields: [
+                    { label: 'Headline', name: 'headline', widget: 'text' },
+                    { label: 'Subtext', name: 'subtext', widget: 'string' },
+                    { label: 'CTA Button 1', name: 'cta1', widget: 'string' },
+                    { label: 'CTA Button 2', name: 'cta2', widget: 'string' }
+                  ]},
+                  { label: 'Services Section', name: 'services', widget: 'object', fields: [
+                    { label: 'Title', name: 'title', widget: 'string' },
+                    { label: 'Subtitle', name: 'subtitle', widget: 'string' },
+                    { label: 'Service Items', name: 'items', widget: 'list', fields: [
+                      { label: 'Title', name: 'title', widget: 'string' },
+                      { label: 'Icon', name: 'icon', widget: 'select', options: ['GlobeAltIcon', 'UsersIcon', 'FilmIcon', 'VolumeUpIcon', 'CheckCircleIcon', 'SparklesIcon'] }
+                    ]}
+                  ]},
+                  { label: 'Content Types Section', name: 'contentTypes', widget: 'object', fields: [
+                    { label: 'Title', name: 'title', widget: 'string' },
+                    { label: 'Items', name: 'items', widget: 'list', fields: [
+                      { label: 'Name', name: 'name', widget: 'string' }
+                    ]}
+                  ]},
+                  { label: 'How It Works Section', name: 'howItWorks', widget: 'object', fields: [
+                    { label: 'Title', name: 'title', widget: 'string' },
+                    { label: 'Subtitle', name: 'subtitle', widget: 'string' },
+                    { label: 'Steps', name: 'steps', widget: 'list', fields: [
+                      { label: 'Title', name: 'title', widget: 'string' },
+                      { label: 'Description', name: 'description', widget: 'text' }
+                    ]}
+                  ]},
+                  { label: 'Demos Section', name: 'demos', widget: 'object', fields: [
+                    { label: 'Title', name: 'title', widget: 'string' },
+                    { label: 'Subtitle', name: 'subtitle', widget: 'string' },
+                    { label: 'Videos', name: 'videos', widget: 'list', fields: [
+                      { label: 'Title', name: 'title', widget: 'string' },
+                      { label: 'Video URL', name: 'videoUrl', widget: 'string' }
+                    ]}
+                  ]},
+                  { label: 'About Section', name: 'about', widget: 'object', fields: [
+                    { label: 'Title', name: 'title', widget: 'string' },
+                    { label: 'Company Name', name: 'companyName', widget: 'string' },
+                    { label: 'Company Number', name: 'companyNumber', widget: 'string' },
+                    { label: 'Registered Office Label', name: 'registeredOffice', widget: 'string' },
+                    { label: 'Address', name: 'address', widget: 'string' }
+                  ]},
+                  { label: 'Contact Section', name: 'contact', widget: 'object', fields: [
+                    { label: 'Title', name: 'title', widget: 'string' },
+                    { label: 'Subtitle', name: 'subtitle', widget: 'string' },
+                    { label: 'WhatsApp Number', name: 'whatsappNumber', widget: 'string' },
+                    { label: 'WhatsApp Button Text', name: 'whatsappButton', widget: 'string' },
+                    { label: 'Form Submit Button Text', name: 'form.submitButton', widget: 'string' }
+                  ]},
+                  { label: 'Footer', name: 'footer', widget: 'object', fields: [
+                    { label: 'Copyright Text', name: 'copyright', widget: 'string' }
+                  ]}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    });
+    CMS.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+
+backend:
+  name: git-gateway
+  branch: main
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+  - label: Site Content
+    name: content
+    files:
+      - label: Main Content
+        name: main
+        file: public/content.json
+        fields:
+          - { label: Logo Text, name: logoText, widget: string }
+          - label: Navigation Links
+            name: navLinks
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Href, name: href, widget: string }
+          - label: Hero Section
+            name: hero
+            widget: object
+            fields:
+              - { label: Headline, name: headline, widget: text }
+              - { label: Subtext, name: subtext, widget: string }
+              - { label: CTA Button 1, name: cta1, widget: string }
+              - { label: CTA Button 2, name: cta2, widget: string }
+          - label: Services Section
+            name: services
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string }
+              - label: Service Items
+                name: items
+                widget: list
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - label: Icon
+                    name: icon
+                    widget: select
+                    options:
+                      [
+                        GlobeAltIcon,
+                        UsersIcon,
+                        FilmIcon,
+                        VolumeUpIcon,
+                        CheckCircleIcon,
+                        SparklesIcon,
+                      ]
+          - label: Content Types Section
+            name: contentTypes
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - label: Items
+                name: items
+                widget: list
+                fields:
+                  - { label: Name, name: name, widget: string }
+          - label: How It Works Section
+            name: howItWorks
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string }
+              - label: Steps
+                name: steps
+                widget: list
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+          - label: Demos Section
+            name: demos
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string }
+              - label: Videos
+                name: videos
+                widget: list
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Video URL, name: videoUrl, widget: string }
+          - label: About Section
+            name: about
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Company Name, name: companyName, widget: string }
+              - { label: Company Number, name: companyNumber, widget: string }
+              - label: Registered Office Label
+                name: registeredOffice
+                widget: string
+              - { label: Address, name: address, widget: string }
+          - label: Contact Section
+            name: contact
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string }
+              - { label: WhatsApp Number, name: whatsappNumber, widget: string }
+              - label: WhatsApp Button Text
+                name: whatsappButton
+                widget: string
+          - label: Footer
+            name: footer
+            widget: object
+            fields:
+              - { label: Copyright Text, name: copyright, widget: string }
+          - label: Authentication
+            name: auth
+            widget: object
+            fields:
+              - { label: Login Title, name: loginTitle, widget: string }
+              - { label: Register Title, name: registerTitle, widget: string }
+              - { label: Email Label, name: emailLabel, widget: string }
+              - { label: Password Label, name: passwordLabel, widget: string }
+              - { label: Login Button Text, name: loginButton, widget: string }
+              - { label: Register Button Text, name: registerButton, widget: string }
+              - label: "Switch to Register Prompt"
+                name: switchToRegister
+                widget: string
+              - label: "Switch to Login Prompt"
+                name: switchToLogin
+                widget: string
+              - { label: "Logout Button Text", name: "logoutButton", widget: "string" }
+              - { label: "Welcome Message", name: "welcomeMessage", widget: "string" }
+              - label: Error Messages
+                name: errors
+                widget: object
+                fields:
+                  - { label: "Invalid Credentials", name: "invalidCredentials", widget: "string"}
+                  - { label: "Account Exists", name: "alreadyExists", widget: "string"}
+              - label: Success Messages
+                name: success
+                widget: object
+                fields:
+                  - { label: "Registration Success", name: "register", widget: "string"}
